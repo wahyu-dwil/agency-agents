@@ -565,7 +565,7 @@ Finding, evaluating, and synthesizing existing evidence rather than generating n
 
 ### 🎞️ Content Factory Division
 
-An end-to-end AI production line for episodic cartoon mini-drama (60 to 90 second vertical episodes in Bahasa Indonesia), from audience insight to scheduled post, with three human approval gates. See the [cartoon mini-drama workflow](examples/workflow-cartoon-mini-drama.md).
+An end-to-end AI production line for episodic cartoon mini-drama (60 to 90 second vertical episodes in Bahasa Indonesia), from audience insight to scheduled post, with three human approval gates. See the [cartoon mini-drama workflow](examples/workflow-cartoon-mini-drama.md), the [production runbook](strategy/runbooks/scenario-cartoon-mini-drama.md) and a [pilot episode walkthrough](examples/workflow-cartoon-mini-drama-pilot.md).
 
 | Agent | Specialty | When to Use |
 |-------|-----------|-------------|
