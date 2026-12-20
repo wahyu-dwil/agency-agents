@@ -50,3 +50,7 @@ If you run an interesting multi-agent exercise, consider adding it here. Good ex
 ### [workflow-cartoon-mini-drama.md](./workflow-cartoon-mini-drama.md)
 
 **What:** The Content Factory division running an AI cartoon mini-drama series: ten agents, one shared store, three human approval gates, from episode brief to scheduled post and back into the next brief.
+
+### [workflow-cartoon-mini-drama-pilot.md](./workflow-cartoon-mini-drama-pilot.md)
+
+**What:** A pilot episode of *Keluarga Jagoan* (S01E01 "Batik Vintage") taken through every status of the [cartoon mini drama runbook](../strategy/runbooks/scenario-cartoon-mini-drama.md): brief, script, shot table, keyframe prompts, VoiceStudio voice script, edit, publishing package and review template.

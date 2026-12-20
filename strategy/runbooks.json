@@ -170,6 +170,49 @@
           ]
         }
       ]
+    },
+    {
+      "slug": "cartoon-mini-drama",
+      "title": "Cartoon Mini Drama Series",
+      "mode": "NEXUS-Micro",
+      "duration": "Series setup 3-5 days, then 1-3 days per episode",
+      "summary": "Run the Content Factory line for a cartoon mini drama: brief to TikTok, Reels and Shorts with three human gates and VoiceStudio voices.",
+      "doc": "strategy/runbooks/scenario-cartoon-mini-drama.md",
+      "roster": [
+        {
+          "group": "Content Factory Line",
+          "activation": "always",
+          "agents": [
+            "content-factory-orchestrator",
+            "content-factory-trend-insight-analyst",
+            "content-factory-drama-scriptwriter",
+            "content-factory-storyboard-artist",
+            "content-factory-character-art-director",
+            "content-factory-visual-qc-inspector",
+            "content-factory-ai-animator",
+            "content-factory-voice-director",
+            "content-factory-episode-editor",
+            "content-factory-series-publisher"
+          ]
+        },
+        {
+          "group": "Platform Consultants",
+          "activation": "season setup + when a platform lags",
+          "agents": [
+            "marketing-tiktok-strategist",
+            "marketing-instagram-curator",
+            "marketing-video-optimization-specialist"
+          ]
+        },
+        {
+          "group": "Support",
+          "activation": "as needed",
+          "agents": [
+            "marketing-short-video-editing-coach",
+            "support-legal-compliance-checker"
+          ]
+        }
+      ]
     }
   ]
 }

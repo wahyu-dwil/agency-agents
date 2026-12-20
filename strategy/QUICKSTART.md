@@ -137,6 +137,7 @@ Evidence Collector verifies improvements.
 | **Startup MVP Runbook** | 4-6 week MVP build | `strategy/runbooks/scenario-startup-mvp.md` |
 | **Enterprise Feature Runbook** | Enterprise feature development | `strategy/runbooks/scenario-enterprise-feature.md` |
 | **Marketing Campaign Runbook** | Multi-channel campaign | `strategy/runbooks/scenario-marketing-campaign.md` |
+| **Cartoon Mini Drama Runbook** | Serialized cartoon shorts for YouTube, TikTok, Instagram | `strategy/runbooks/scenario-cartoon-mini-drama.md` |
 | **Incident Response Runbook** | Production incident handling | `strategy/runbooks/scenario-incident-response.md` |
 
 ---

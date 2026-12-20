@@ -34,7 +34,7 @@ The Agency comprises specialized AI agents across every division — engineering
 | **Phase Playbooks** (7) | Step-by-step activation sequences with agent prompts, timelines, and quality gates |
 | **Activation Prompts** | Ready-to-use prompt templates for every agent in every pipeline role |
 | **Handoff Templates** (7) | Standardized formats for QA pass/fail, escalation, phase gates, sprints, incidents |
-| **Scenario Runbooks** (4) | Pre-built configurations for Startup MVP, Enterprise Feature, Marketing Campaign, Incident Response |
+| **Scenario Runbooks** (5) | Pre-built configurations for Startup MVP, Enterprise Feature, Marketing Campaign, Cartoon Mini Drama, Incident Response |
 | **Quick-Start Guide** | 5-minute guide to activating any NEXUS mode |
 
 ## 5. THREE DEPLOYMENT MODES
@@ -87,6 +87,7 @@ strategy/
     ├── scenario-startup-mvp.md     ← 4-6 week MVP build
     ├── scenario-enterprise-feature.md ← Enterprise feature development
     ├── scenario-marketing-campaign.md ← Multi-channel campaign
+    ├── scenario-cartoon-mini-drama.md ← Serialized cartoon shorts
     └── scenario-incident-response.md  ← Production incident handling
 ```
 
