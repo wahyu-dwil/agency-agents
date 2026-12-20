@@ -8,7 +8,7 @@
 
 You're running an episodic cartoon mini drama: vertical 60 to 90 second episodes in Bahasa Indonesia with recurring characters, published to TikTok, Instagram Reels and YouTube Shorts. The line is the Content Factory: one Orchestrator routes nine specialists through a fixed episode state machine, all of them read and write one shared store, and a human approves at three gates (script, keyframe grid, final cut).
 
-This runbook is the operating manual for that line: what to set up once, what happens at every status, which tool each step uses (including [VoiceStudio](https://github.com/debpalash/VoiceStudio) for local voices), what the human does at each gate, and how the build grows from Phase 1 to Phase 3. The line itself, the agents and the shot-table schema are described in [`examples/workflow-cartoon-mini-drama.md`](../../examples/workflow-cartoon-mini-drama.md) and in each `content-factory/` agent; this runbook does not repeat their templates.
+This runbook is the operating manual for that line: what to set up once, what happens at every status, which tool each step uses (ElevenLabs for voices, or [VoiceStudio](https://github.com/debpalash/VoiceStudio) to run them locally), what the human does at each gate, and how the build grows from Phase 1 to Phase 3. The line itself, the agents and the shot-table schema are described in [`examples/workflow-cartoon-mini-drama.md`](../../examples/workflow-cartoon-mini-drama.md) and in each `content-factory/` agent; this runbook does not repeat their templates.
 
 **Principles the line keeps**
 - **One agent, one job.** Each agent has fixed inputs, outputs and tools, so any one can be replaced.
@@ -47,7 +47,7 @@ Build in steps; start the next phase only when the previous one passes. The gate
 
 | Phase | Agents running | Done by hand | Store | Pass criteria |
 |-------|----------------|--------------|-------|---------------|
-| **1. Assistant** | Scriptwriter, Storyboard Artist, Character Art Director (+ QC by eye) | Animation, voice (VoiceStudio), edit (CapCut), publishing | Folder of Markdown/CSV files or Google Sheets | 3-5 episodes published with consistent characters |
+| **1. Assistant** | Scriptwriter, Storyboard Artist, Character Art Director (+ QC by eye) | Animation, voice (ElevenLabs), edit (CapCut), publishing | Folder of Markdown/CSV files or Google Sheets | 3-5 episodes published with consistent characters |
 | **2. Semi-automatic** | + Orchestrator, Visual QC Inspector, AI Animator, Voice Director | Gates only, plus the edit if the Editor is not scripted yet | Google Sheets/Airtable or Supabase | One episode runs from brief to final cut with the human touching nothing but the three gates |
 | **3. Factory** | + Episode Editor (FFmpeg build), Series Publisher, Trend & Insight review loop | Gates | Supabase (Postgres + storage) | Several episodes in parallel; a second series with its own bible |
 
@@ -91,7 +91,7 @@ Day 2-3: Assets
 
 Day 3-4: Voices
 ├── Voice Director → casting card per character (age read, texture, rate, signature, test line)
-├── Render each voice in VoiceStudio (see Voice step), store voice_id
+├── Design and save each voice in ElevenLabs (or VoiceStudio), store voice_id
 └── Legal Compliance Checker → consent for any cloned voice; licence of every model used
 
 Day 5: Packaging + sign-off
@@ -115,7 +115,7 @@ Each row is one status in the Orchestrator's state machine. The Orchestrator adv
 | 5 | `keyframe_qc` | Visual QC Inspector | keyframes, sheets | `qc_score`, `qc_notes` | Vision model (Claude, Gemini) |
 | — | **GATE 2: keyframe grid** | Human | contact sheet of all keyframes | `approvals.md` | — |
 | 6 | `animation` | AI Animator | approved keyframes, action per shot | `video_prompt`, `clips/` | Seedance 2, Kling, Veo 3.1, or WAN 2.2 |
-| 6 | `voice` (parallel) | Voice Director | dialogue, speaker, voice_id per character | `audio/`, cue sheet | **VoiceStudio** (local) or ElevenLabs |
+| 6 | `voice` (parallel) | Voice Director | dialogue, speaker, voice_id per character | `audio/`, cue sheet | **ElevenLabs**, or VoiceStudio (local) |
 | 7 | `clip_qc` | Visual QC Inspector | clips, sheets | `qc_score`, `qc_notes` | Vision model |
 | 8 | `edit` | Episode Editor | clips, audio, cue sheet, shot order | `final/`, review package | CapCut/Kapwing (Phase 1-2), FFmpeg (Phase 3) |
 | — | **GATE 3: final cut** | Human | final cut, review package | `approvals.md` | — |
@@ -139,9 +139,11 @@ Gate 1 is the cheapest and most important: a weak story is not saved by visuals.
 - The Orchestrator stops the episode when the next call would exceed the budget, and asks the human.
 - Every rejection is stored with its reason. A repeated pattern (one character failing in profile) means the sheet or `visual_dna` needs fixing, not more retries.
 
-## Voice Step with VoiceStudio
+## Voice Step
 
-VoiceStudio runs text-to-speech, voice design and voice cloning locally (no API key, no per-character cost). It is the local alternative to ElevenLabs in the Voice Director's toolset.
+**Default: ElevenLabs.** Design one voice per character with Voice Design from its casting card (or clone a consenting voice actor), save it under the character's name and store its voice ID as `voice_id`. Generate one file per dialogue line with that voice, language Indonesian, two or three takes per line; on the expressive model (Eleven v3), square-bracket audio tags such as `[excited]` or `[whispers]` direct the delivery. Name files `shotNN_<speaker>` from the shot table and write `audio_url` per shot.
+
+**Local alternative: VoiceStudio.** VoiceStudio runs text-to-speech, voice design and voice cloning on your own machine (no API key, no per-character cost). Use it when you want voices to stay offline or to cut voice cost at volume:
 
 **Setup (once per series)**
 1. Install VoiceStudio and download an engine in the Model Manager that speaks Indonesian well.
@@ -198,8 +200,8 @@ Start episode S01E01 with a budget of <amount>. Stop at every gate and show me w
 
 ```text
 Activate the Content Factory Voice Director. Read episodes/S01E01/shots.csv and the casting
-cards in characters/. Write the line render sheet and a VoiceStudio Stories script using
-[voice:NAME] per line; include [emotion:] only if the engine is IndexTTS2, CosyVoice 3 or VoxCPM2.
+cards in characters/. Write the line render sheet for ElevenLabs: one row per line with the
+file name, the character's voice and the text with Eleven v3 audio tags for delivery.
 ```
 
 ```text

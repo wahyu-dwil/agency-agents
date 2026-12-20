@@ -15,7 +15,7 @@ The series is in Bahasa Indonesia, so the brief, script, lines and captions are 
 | `visual_dna` per character, series style block | ✅ In the bible |
 | Lineup image (heights: Burhan 165 cm, Betty 160 cm, Junior 165 cm) | ⬜ To do |
 | Location sheets: ruang tamu, dapur, kamar Junior, teras | ⬜ To do (this pilot needs ruang tamu only) |
-| Voice casting cards and VoiceStudio profiles | ⬜ Drafted below |
+| Voice casting cards and ElevenLabs voices | ⬜ Drafted below |
 | Packaging kit | ⬜ Drafted below |
 
 ---
@@ -221,13 +221,13 @@ One action and one camera move per clip; dialogue close-ups use subtle motion so
 | 15 | Sweat drop slides down Burhan's forehead, Betty slowly covers her bill; static camera |
 | 16 | Burhan closes his eyes and inhales; very slow push-in |
 
-## 6. `voice` (parallel) — Voice Director with VoiceStudio
+## 6. `voice` (parallel) — Voice Director with ElevenLabs
 
 ### Casting cards
 
 ```yaml
 character: Betty
-voice_id: Betty            # VoiceStudio voice profile name
+voice_id: Betty            # name of the saved ElevenLabs voice; store its voice ID
 age_read: 40s
 texture: warm, quick, expressive; pitch rises when she panics
 rate: 3.0 words per second  # ⚠️ Assumption
@@ -255,29 +255,29 @@ signature: "Tenang aja, Yah!"
 test_line: "Tenang aja, Yah! Bisnis ini pasti cuan."
 ```
 
-**Voice source** ⚠️ Assumption: designed voices in VoiceStudio (no actor yet). If you clone actors later, get their written consent first. Check the engine's licence in the Model Manager before the channel is monetized.
+**Voice source** ⚠️ Assumption: voices designed in ElevenLabs Voice Design from the casting cards (no actor yet). Generate a few previews per character speaking its test line, pick one, and save it under the character's name; that voice ID is the character's `voice_id` for every episode. If you clone a real voice actor later, get their written consent first.
 
-### VoiceStudio Stories script
+### ElevenLabs line sheet
 
-For an engine with per-line emotion (IndexTTS2, CosyVoice 3 or VoxCPM2). On any other engine, delete every `[emotion:...]` tag.
+One generation per line, with the character's saved voice, language Indonesian. Audio tags in square brackets (for example `[excited]`, `[whispers]`, `[sighs]`) direct the delivery on ElevenLabs' expressive model (Eleven v3) and are not read aloud; on other models, leave them out.
 
-```text
-[voice:Junior] [emotion:excited salesman, fast] Batik vintage, Kak! Motif parang, cuma seratus ribu!
-[voice:Betty] [emotion:shocked, rising pitch] Ya ampun, Mas... itu kan batik Ayah!
-[voice:Burhan] [emotion:slow, stern] Dengar, Mas. Itu seragam dinas Ayah.
-[voice:Junior] [emotion:breezy, confident] Tenang aja, Yah! Udah laku tiga!
-[voice:Burhan] [emotion:startled] Tiga?!
-[voice:Betty] [emotion:horrified, fast] Bu Ida pengajian yang beli? Nanti dikira kita bangkrut, Yah!
-[voice:Junior] [emotion:smug, casual] Bukan bangkrut, Bu. Ini namanya cuan.
-[voice:Burhan] [emotion:quiet, impressed despite himself] Enam ratus ribu...
-[voice:Burhan] [emotion:businesslike, trying to stay stern] Yang motif parang kemurahan, Mas. Naikkan jadi dua ratus.
-[voice:Junior] [emotion:amazed, hopeful] Ayah... mau jadi partner bisnis?
-[voice:Burhan] [emotion:dignified, formal] Ayah cuma tidak mau batik bagus dijual murah.
-[voice:Junior] [emotion:sheepish, hesitant] Yah... yang laku tadi... termasuk batik buat upacara besok.
-[voice:Burhan] [emotion:slow, dangerously calm] Junioooor.
-```
+| File | Voice | Text |
+|------|-------|------|
+| `shot01_Junior.mp3` | Junior | [excited] Batik vintage, Kak! Motif parang, cuma seratus ribu! |
+| `shot03_Betty.mp3` | Betty | [shocked] Ya ampun, Mas... itu kan batik Ayah! |
+| `shot04_Burhan.mp3` | Burhan | [slowly, stern] Dengar, Mas. Itu seragam dinas Ayah. |
+| `shot05_Junior.mp3` | Junior | [confident] Tenang aja, Yah! Udah laku tiga! |
+| `shot06_Burhan.mp3` | Burhan | [startled] Tiga?! |
+| `shot08_Betty.mp3` | Betty | [panicked] Bu Ida pengajian yang beli? Nanti dikira kita bangkrut, Yah! |
+| `shot09_Junior.mp3` | Junior | [casual] Bukan bangkrut, Bu. Ini namanya cuan. |
+| `shot10_Burhan.mp3` | Burhan | [quietly, impressed] Enam ratus ribu... |
+| `shot11_Burhan.mp3` | Burhan | [businesslike] Yang motif parang kemurahan, Mas. Naikkan jadi dua ratus. |
+| `shot12_Junior.mp3` | Junior | [amazed] Ayah... mau jadi partner bisnis? |
+| `shot13_Burhan.mp3` | Burhan | [formal] Ayah cuma tidak mau batik bagus dijual murah. |
+| `shot14_Junior.mp3` | Junior | [sheepish] Yah... yang laku tadi... termasuk batik buat upacara besok. |
+| `shot16_Burhan.mp3` | Burhan | [slowly, dangerously calm] Junioooor. |
 
-Render one file per line and name it after the shot: `shot01_Junior.wav`, `shot03_Betty.wav`, and so on.
+Generate two or three takes of each line and keep the best; save the kept files to the episode's `audio/` folder.
 
 ### Music and SFX cue sheet
 
@@ -359,7 +359,7 @@ playlist: "Keluarga Jagoan"
 
 ## Open Decisions
 
-1. Designed voices or cloned voice actors for Betty, Burhan and Junior, and which VoiceStudio engine (Indonesian quality plus a licence that allows monetization).
+1. Designed ElevenLabs voices or cloned voice actors (with written consent) for Betty, Burhan and Junior.
 2. Image and video engines to standardize on for Phase 1.
 3. Release day and cadence; the 19:00 WIB stagger is a starting point.
 4. Whether Bu Ida (pengajian friend) becomes a recurring side character with her own sheet.
