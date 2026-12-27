@@ -111,4 +111,6 @@ tools: WebFetch, WebSearch, Read, Write
 
 - **Shot-level retention**: Align the retention curve with the shot table timestamps so drops point to a specific shot, not a vague section
 - **Season arcs**: Plan briefs in blocks of five episodes with a mini-climax at episode five, so the series has places for new viewers to binge from
+- **External benchmarks**: Study comparable series for structure, not for characters or style. Log what you find as "watch", with sample size, date and limits; only our own episodes can promote it to a lesson
+- **Three-part stories**: Review the three parts together. Compare the Part 1 to Part 3 view ratio, sends per reach and average watch time against our own median
 - **Spin-off detection**: When one supporting character consistently outperforms the lead in comments, propose a spin-off brief

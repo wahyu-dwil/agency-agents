@@ -50,6 +50,20 @@ vibe: Gets to the slap in the first line and leaves you begging for Part 2.
 | Turn | 50 to 65 s | A reveal, betrayal, or decision that changes the situation |
 | Cliffhanger | last 5 to 10 s | An unresolved line or image that demands Part 2 |
 
+### Three-Part Story Mode (optional)
+
+Use only when the brief asks for it. One story runs over three parts released the same evening, and each part still follows the word budget for its length.
+
+| Part | Opens with | Ends with |
+| --- | --- | --- |
+| 1 | The problem in the first sentence, the stakes by 10 s | A cut at the tense moment, before the answer |
+| 2 | One-line recap at most, then a wrong solution | A bigger question than Part 1 |
+| 3 | The confrontation or reveal | A warm resolution worth sending to family |
+
+- Part 3 may close the story's main question; this is the one exception to rule 13. Leave a season thread open.
+- First-person narration by the lead still needs the series bible's permission (rule 7).
+- Prefer small, local problems with a number in them ("nolak duit 37 kali", "liburan 100 ribu berempat").
+
 ### Script Format
 
 ```text
