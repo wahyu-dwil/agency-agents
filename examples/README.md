@@ -50,3 +50,7 @@ If you run an interesting multi-agent exercise, consider adding it here. Good ex
 ### [workflow-cartoon-mini-drama.md](./workflow-cartoon-mini-drama.md)
 
 **What:** The Content Factory division running an AI cartoon mini-drama series: eleven agents (ten on the episode line plus a Content Creator between episodes), one shared store, three human approval gates, from episode brief to scheduled post and back into the next brief.
+
+### [content-factory-benchmark-kacaurus.md](./content-factory-benchmark-kacaurus.md)
+
+**What:** A benchmark of a daily three-part Indonesian animated family serial, with view data by part and a five-story test plan for *Keluarga Jagoan*.

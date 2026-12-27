@@ -107,5 +107,6 @@ Line 3: hashtags
 ## 🚀 Advanced Capabilities
 
 - **Release cadence**: Plan daily or every-other-day releases in five-episode arcs, with a teaser for the next arc after episode five
+- **Same-evening trilogy**: For a three-part story, release the parts one hour apart in fixed slots (starting point 18:00, 19:00 and 20:00 WIB) and the full cut around 12:00 WIB the next day. Mark each caption "Bagian 1/3 · lanjut di Bagian 2". Keep the slots unchanged for the whole test
 - **Cross-promotion**: Use the editor's teaser cuts as Stories or community posts on the night before a new arc
 - **Multi-account testing**: When the Analyst runs an A/B test of two endings, keep packaging identical except for the variable being tested
